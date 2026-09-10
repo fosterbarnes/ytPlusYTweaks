@@ -33,6 +33,8 @@ inputs:
     required: true
   enable_youfixplaybackissues:
     required: true
+  enable_ytlocalqueue:
+    required: true
   cache_youpip_hit:
     required: true
   cache_ytuhd_hit:
@@ -67,9 +69,15 @@ inputs:
     required: true
   cache_yfpi_hit:
     required: true
+  cache_ytlocalqueue_hit:
+    required: true
   workspace:
     required: true
     description: 'GitHub workspace path'
+  theos_path:
+    required: false
+    description: 'Path to Theos installation (for YTLocalQueue header symlink)'
+    default: ''
 
 runs:
   using: "composite"
@@ -110,6 +118,9 @@ runs:
         CACHE_YOUGETCAPTION_HIT: ${{ inputs.cache_yougetcaption_hit }}
         ENABLE_YOUFIXPLAYBACKISSUES: ${{ inputs.enable_youfixplaybackissues }}
         CACHE_YFPI_HIT: ${{ inputs.cache_yfpi_hit }}
+        ENABLE_YTLOCALQUEUE: ${{ inputs.enable_ytlocalqueue }}
+        CACHE_YTLOCALQUEUE_HIT: ${{ inputs.cache_ytlocalqueue_hit }}
+        THEOS: ${{ inputs.theos_path }}
       run: |
         cd ${{ inputs.workspace }}
         
@@ -164,5 +175,18 @@ runs:
           else
             echo "YouFixPlaybackIssues already exists, skipping clone"
           fi
+        fi
+
+        # Handle YTLocalQueue (imports headers from Headers/YouTubeHeader)
+        if [ "$ENABLE_YTLOCALQUEUE" = "true" ] && [ "$CACHE_YTLOCALQUEUE_HIT" != "true" ]; then
+          if [ ! -d "YTLocalQueue" ]; then
+            echo "Cloning YTLocalQueue..."
+            git clone --quiet --depth=1 https://github.com/bpetrynski/YTLocalQueue.git YTLocalQueue
+          else
+            echo "YTLocalQueue already exists, skipping clone"
+          fi
+          echo "Setting up YouTubeHeader compatibility path for YTLocalQueue..."
+          mkdir -p "YTLocalQueue/Headers"
+          ln -sfn "$THEOS/include/YouTubeHeader" "YTLocalQueue/Headers/YouTubeHeader"
         fi
 

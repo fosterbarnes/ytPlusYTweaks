@@ -33,6 +33,8 @@ inputs:
     required: true
   enable_youfixplaybackissues:
     required: true
+  enable_ytlocalqueue:
+    required: true
   sdk_version:
     required: true
   youpip_commit:
@@ -70,6 +72,8 @@ inputs:
   yougetcaption_commit:
     required: false
   youfixplaybackissues_commit:
+    required: false
+  ytlocalqueue_commit:
     required: false
 
 outputs:
@@ -124,6 +128,9 @@ outputs:
   cache_yfpi_hit:
     description: "Cache hit status for YouFixPlaybackIssues"
     value: ${{ steps.cache_yfpi.outputs.cache-hit }}
+  cache_ytlocalqueue_hit:
+    description: "Cache hit status for YTLocalQueue"
+    value: ${{ steps.cache_ytlocalqueue.outputs.cache-hit }}
 
 runs:
   using: "composite"
@@ -263,3 +270,11 @@ runs:
       with:
         path: youfixplaybackissues.deb
         key: yfpi-${{ inputs.youfixplaybackissues_commit }}-sdk${{ inputs.sdk_version }}
+
+    - name: Cache YTLocalQueue
+      if: inputs.enable_ytlocalqueue == 'true'
+      id: cache_ytlocalqueue
+      uses: actions/cache@v6.1.0
+      with:
+        path: ytlocalqueue.deb
+        key: ytlocalqueue-${{ inputs.ytlocalqueue_commit }}-sdk${{ inputs.sdk_version }}

@@ -100,6 +100,12 @@ on:
         required: true
         default: true
 
+      enable_ytlocalqueue:
+        description: "Build YTLocalQueue"
+        type: boolean
+        required: true
+        default: true
+
       tweak_version:
         description: "The version of YTLite to use. E.g. 5.2b3 (optional - leave empty to use latest release)"
         default: "5.2.1"
@@ -161,7 +167,8 @@ jobs:
              [ "${{ inputs.enable_youloop }}" = "true" ] || \
              [ "${{ inputs.enable_youspeed }}" = "true" ] || \
              [ "${{ inputs.enable_yougetcaption }}" = "true" ] || \
-             [ "${{ inputs.enable_youfixplaybackissues }}" = "true" ]; then
+             [ "${{ inputs.enable_youfixplaybackissues }}" = "true" ] || \
+             [ "${{ inputs.enable_ytlocalqueue }}" = "true" ]; then
             echo "enabled=true" >> $GITHUB_OUTPUT
             echo "Tweaks are enabled"
           else
@@ -189,6 +196,7 @@ jobs:
           enable_youspeed: ${{ steps.check_tweaks.outputs.enabled == 'true' && inputs.enable_youspeed || 'false' }}
           enable_yougetcaption: ${{ steps.check_tweaks.outputs.enabled == 'true' && inputs.enable_yougetcaption || 'false' }}
           enable_youfixplaybackissues: ${{ steps.check_tweaks.outputs.enabled == 'true' && inputs.enable_youfixplaybackissues || 'false' }}
+          enable_ytlocalqueue: ${{ steps.check_tweaks.outputs.enabled == 'true' && inputs.enable_ytlocalqueue || 'false' }}
 
       - name: Cache Theos
         if: steps.check_tweaks.outputs.enabled == 'true'
@@ -277,6 +285,7 @@ jobs:
           youspeed_commit: ${{ steps.commit_hashes.outputs.youspeed }}
           yougetcaption_commit: ${{ steps.commit_hashes.outputs.yougetcaption }}
           youfixplaybackissues_commit: ${{ steps.commit_hashes.outputs.youfixplaybackissues }}
+          ytlocalqueue_commit: ${{ steps.commit_hashes.outputs.ytlocalqueue }}
 
       - name: Clone tweaks
         if: steps.check_tweaks.outputs.enabled == 'true'
@@ -315,7 +324,9 @@ jobs:
           cache_youspeed_hit: ${{ steps.cache_tweaks_step.outputs.cache_youspeed_hit }}
           cache_yougetcaption_hit: ${{ steps.cache_tweaks_step.outputs.cache_yougetcaption_hit }}
           cache_yfpi_hit: ${{ steps.cache_tweaks_step.outputs.cache_yfpi_hit }}
+          cache_ytlocalqueue_hit: ${{ steps.cache_tweaks_step.outputs.cache_ytlocalqueue_hit }}
           workspace: ${{ github.workspace }}
+          theos_path: ${{ github.workspace }}/theos
 
       - name: Build tweaks
         if: steps.check_tweaks.outputs.enabled == 'true'
@@ -354,6 +365,7 @@ jobs:
           cache_youspeed_hit: ${{ steps.cache_tweaks_step.outputs.cache_youspeed_hit }}
           cache_yougetcaption_hit: ${{ steps.cache_tweaks_step.outputs.cache_yougetcaption_hit }}
           cache_yfpi_hit: ${{ steps.cache_tweaks_step.outputs.cache_yfpi_hit }}
+          cache_ytlocalqueue_hit: ${{ steps.cache_tweaks_step.outputs.cache_ytlocalqueue_hit }}
           theos_path: ${{ github.workspace }}/theos
           workspace: ${{ github.workspace }}
 
@@ -373,7 +385,8 @@ jobs:
           # demc.deb -> DontEatMyContent
           # gonerino.deb -> Gonerino
           # autoflex.deb -> AutoFLEX
-          
+          # ytlocalqueue.deb -> YTLocalQueue
+
           cd ${{ github.workspace }}
           mkdir -p debs
           for f in *.deb; do
@@ -405,6 +418,7 @@ jobs:
           [ -f "youspeed.deb" ] && mv "youspeed.deb" "YouSpeed.deb"
           [ -f "yougetcaption.deb" ] && mv "yougetcaption.deb" "YouGetCaption.deb"
           [ -f "youfixplaybackissues.deb" ] && mv "youfixplaybackissues.deb" "YouFixPlaybackIssues.deb"
+          [ -f "ytlocalqueue.deb" ] && mv "ytlocalqueue.deb" "YTLocalQueue.deb"
           echo "Renamed DEB files to their full names"
 
       - name: Zip DEBs

@@ -32,6 +32,7 @@ Added tweaks:
 - [YouLoop](https://github.com/bhackel/YouLoop)
 - [YouSpeed](https://github.com/PoomSmart/YouSpeed)
 - [YouGetCaption](https://github.com/PoomSmart/YouGetCaption)
+- [YTLocalQueue](https://github.com/bpetrynski/YTLocalQueue)
 
 Original repo: https://github.com/dayanch96/YTLite
 
@@ -348,6 +349,12 @@ Fill out an [issue form](https://github.com/fosterbarnes/YTPlusYTweaks/issues) w
   <p>Source code and additional information are available <a href="https://github.com/AppropriateNet2928/YTLitePlusRenewed/tree/main/YouFixPlaybackIssues">in AppropriateNet2928's GitHub repository</a>.</p>
 </details>
 
+<details>
+  <summary>YTLocalQueue</summary>
+  <p>Adds a local, on-device "up next" queue to the YouTube app. Developed by <a href="https://github.com/bpetrynski">bpetrynski</a>.
+  <p>Source code and additional information are available <a href="https://github.com/bpetrynski/YTLocalQueue">in bpetrynski's GitHub repository</a>.</p>
+</details>
+
 ## Credits
 Thank you to everyone that made this project possible! This project would not exist without the existing tools made by these developers. I really appreciate your work :)
 
@@ -366,6 +373,8 @@ Thank you to everyone that made this project possible! This project would not ex
 [Tonwalter888](https://github.com/Tonwalter888/) - YTUHD, SDKs, YouFixPlaybackIssues
 
 [bhackel](https://github.com/bhackel/) - YouLoop
+
+[bpetrynski](https://github.com/bpetrynski/YTLocalQueue) - YTLocalQueue
 
 [AppropriateNet2928](https://github.com/AppropriateNet2928/YTLitePlusRenewed/tree/main/YouFixPlaybackIssues) - YouFixPlaybackIssues
 
