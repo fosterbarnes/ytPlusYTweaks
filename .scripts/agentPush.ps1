@@ -63,7 +63,11 @@ if ($unpushed) {
 # blank) are skipped: git add refuses a staged removal whose path is now in .gitignore.
 $entries = @(git status --porcelain=v1 -z | ForEach-Object { $_ -split "`0" } | Where-Object { $_ })
 if (-not $entries) { throw 'Nothing to commit.' }
-$paths = @($entries | Where-Object { $_[1] -ne ' ' } | ForEach-Object { $_.Substring(3) })
+$paths = @(for ($i = 0; $i -lt $entries.Count; $i++) {
+  $entry = $entries[$i]
+  if ($entry[0] -in 'R', 'C') { $i++ } # the next entry is the source path, with no status prefix
+  if ($entry[1] -ne ' ') { $entry.Substring(3) }
+})
 if ($paths) {
   git add -- @paths
   if ($LASTEXITCODE -ne 0) { throw 'git add failed.' }
