@@ -5,3 +5,7 @@ deb/.DS_Store
 *.deb
 *.ipa
 *.zip
+/AGENTS.md
+/buildNotes.md
+/buildNotes.archive*.md
+/buildNotes.txt
