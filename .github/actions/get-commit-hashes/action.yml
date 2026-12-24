@@ -87,7 +87,7 @@ outputs:
     description: "YouGetCaption commit hash"
     value: ${{ steps.get_commits.outputs.yougetcaption }}
   youfixplaybackissues:
-    description: "YouFixPlaybackIssues commit hash"
+    description: "YTPlaybackFix commit hash"
     value: ${{ steps.get_commits.outputs.youfixplaybackissues }}
   cyan:
     description: "Cyan commit hash"
@@ -171,14 +171,19 @@ runs:
         fi
         
         # Handle conditional YTVideoOverlay
-        if [ "$ENABLE_YQ" = "true" ] || [ "$ENABLE_YOUPIP" = "true" ]; then
+        if [ "$ENABLE_YQ" = "true" ] || \
+           [ "$ENABLE_YOUPIP" = "true" ] || \
+           [ "$ENABLE_YOUMUTE" = "true" ] || \
+           [ "$ENABLE_YOULOOP" = "true" ] || \
+           [ "$ENABLE_YOUSPEED" = "true" ] || \
+           [ "$ENABLE_YOUGETCAPTION" = "true" ]; then
           YTVO_COMMIT=$(get_commit_hash "https://github.com/PoomSmart/YTVideoOverlay.git")
           echo "ytvo=$YTVO_COMMIT" >> $GITHUB_OUTPUT
           echo "YTVideoOverlay commit: $YTVO_COMMIT"
         fi
         
-        # Handle YouFixPlaybackIssues (pins to a specific commit)
+        # Handle YTPlaybackFix (pins to a specific commit)
         if [ "$ENABLE_YOUFIXPLAYBACKISSUES" = "true" ]; then
-          echo "youfixplaybackissues=adec498" >> $GITHUB_OUTPUT
-          echo "YouFixPlaybackIssues commit: adec498"
+          echo "youfixplaybackissues=0fa391d" >> $GITHUB_OUTPUT
+          echo "YTPlaybackFix commit: 0fa391d"
         fi

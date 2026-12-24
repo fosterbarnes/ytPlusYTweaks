@@ -141,8 +141,13 @@ runs:
         done
         
         # Handle conditional YTVideoOverlay
-        # Always clone YTVideoOverlay if YouQuality or YouPiP is enabled, they depend on Header.h file at build time
-        if [ "$ENABLE_YQ" = "true" ] || [ "$ENABLE_YOUPIP" = "true" ]; then
+        # Always clone YTVideoOverlay if any of these tweaks is enabled, they import its Header.h or Init.x at build time
+        if [ "$ENABLE_YQ" = "true" ] || \
+           [ "$ENABLE_YOUPIP" = "true" ] || \
+           [ "$ENABLE_YOUMUTE" = "true" ] || \
+           [ "$ENABLE_YOULOOP" = "true" ] || \
+           [ "$ENABLE_YOUSPEED" = "true" ] || \
+           [ "$ENABLE_YOUGETCAPTION" = "true" ]; then
           if [ ! -d "YTVideoOverlay" ]; then
             echo "Cloning YTVideoOverlay..."
             git clone --quiet --depth=1 https://github.com/PoomSmart/YTVideoOverlay.git
@@ -151,18 +156,14 @@ runs:
           fi
         fi
         
-        # Handle YouFixPlaybackIssues (pins to a specific commit and subdirectory)
+        # Handle YTPlaybackFix (pins to a specific commit)
         if [ "$ENABLE_YOUFIXPLAYBACKISSUES" = "true" ] && [ "$CACHE_YFPI_HIT" != "true" ]; then
-          if [ ! -d "YouFixPlaybackIssues" ]; then
-            echo "Cloning YouFixPlaybackIssues..."
-            git clone --quiet https://github.com/AppropriateNet2928/YTLitePlusRenewed.git YouFixPlaybackIssues_repo
-            cd YouFixPlaybackIssues_repo
-            git checkout --quiet adec498be498fb535f5712a1df84ec349f6db93a
-            cd ..
-            mv YouFixPlaybackIssues_repo/YouFixPlaybackIssues YouFixPlaybackIssues
-            rm -rf YouFixPlaybackIssues_repo
+          if [ ! -d "YTPlaybackFix" ]; then
+            echo "Cloning YTPlaybackFix..."
+            git clone --quiet https://github.com/Mark02-2012/YTPlaybackFix.git YTPlaybackFix
+            git -C YTPlaybackFix checkout --quiet 0fa391d01b3b2066c1593ce3f3b8ec351f9f38d4
           else
-            echo "YouFixPlaybackIssues already exists, skipping clone"
+            echo "YTPlaybackFix already exists, skipping clone"
           fi
         fi
 

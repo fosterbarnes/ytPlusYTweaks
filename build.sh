@@ -29,7 +29,7 @@ TWEAKS=(
     "YouLoop|youloop.deb|https://github.com/bhackel/YouLoop.git||"
     "YouSpeed|youspeed.deb|https://github.com/PoomSmart/YouSpeed.git||"
     "YouGetCaption|yougetcaption.deb|https://github.com/PoomSmart/YouGetCaption.git||"
-    "YouFixPlaybackIssues|youfixplaybackissues.deb|https://github.com/AppropriateNet2928/YTLitePlusRenewed.git|||adec498be498fb535f5712a1df84ec349f6db93a|YouFixPlaybackIssues"
+    "YTPlaybackFix|ytplaybackfix.deb|https://github.com/Mark02-2012/YTPlaybackFix.git||ARCHS=arm64 TARGET=iphone:clang:latest:14.0 THEOS_PACKAGE_SCHEME=|0fa391d01b3b2066c1593ce3f3b8ec351f9f38d4"
 )
 
 RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[1;33m'; BLUE='\033[0;34m'; NC='\033[0m'
@@ -328,7 +328,7 @@ findPrebuiltDeb() {
 
 processTweak() {
     local spec="$1"
-    IFS='|' read -r name debName repo extraFlags makeExtra commit subDir <<< "$spec"
+    IFS='|' read -r name debName repo extraFlags makeExtra commit <<< "$spec"
 
     local prebuilt
     if prebuilt=$(findPrebuiltDeb "$name" "$debName"); then
@@ -353,12 +353,7 @@ processTweak() {
                 cd "$repoDir"
                 git checkout --quiet "$commit"
             )
-            if [[ -n "$subDir" ]]; then
-                mv "$repoDir/$subDir" "$name"
-                rm -rf "$repoDir"
-            else
-                mv "$repoDir" "$name"
-            fi
+            mv "$repoDir" "$name"
         else
             info "Cloning $name..."
             if [[ -n "$extraFlags" ]]; then git clone --quiet --depth=1 $extraFlags "$repo" "$name"
@@ -369,6 +364,8 @@ processTweak() {
     info "Building $name..."
     cd "$name"
     [[ "$name" == "YTUHD" ]] && make libvpx dav1d $makeExtra
+    # Its "Playback Client Spoof" switch does nothing without this
+    [[ "$name" == "YTPlaybackFix" ]] && perl "$ROOT_DIR/.scripts/patchYTPlaybackFix.pl" YouFixPlaybackIssues.xm
     make clean package DEBUG=0 FINALPACKAGE=1 $makeExtra
     mv packages/*.deb "$BUILD_DIR/$debName"
     cd ..
@@ -382,6 +379,24 @@ buildTweaks() {
     cd "$BUILD_DIR"
     for spec in "${TWEAKS[@]}"; do processTweak "$spec"; done
     ok "All tweaks ready"
+}
+
+# YTPlaybackFix replaced YouFixPlaybackIssues, and both change the same requests.
+# Drops a leftover YouFixPlaybackIssues .deb when YTPlaybackFix is also in $tweaks.
+dropOldPlaybackFix() {
+    local kept="" f
+    shopt -s nocasematch
+    if [[ "$tweaks" == *ytplaybackfix*.deb* ]]; then
+        for f in $tweaks; do
+            if [[ "$(basename "$f")" == *youfixplaybackissues*.deb ]]; then
+                warn "Skipping $(basename "$f"): replaced by YTPlaybackFix, you can delete it"
+            else
+                kept="$kept $f"
+            fi
+        done
+        tweaks="${kept# }"
+    fi
+    shopt -u nocasematch
 }
 
 injectTweaks() {
@@ -416,6 +431,8 @@ injectTweaks() {
             done
         fi
     fi
+
+    dropOldPlaybackFix
 
     local baseName
     if [[ "$TEST_MODE" == "true" ]]; then baseName="YTest"

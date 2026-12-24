@@ -122,7 +122,7 @@ outputs:
     description: "Cache hit status for YouGetCaption"
     value: ${{ steps.cache_yougetcaption.outputs.cache-hit }}
   cache_yfpi_hit:
-    description: "Cache hit status for YouFixPlaybackIssues"
+    description: "Cache hit status for YTPlaybackFix"
     value: ${{ steps.cache_yfpi.outputs.cache-hit }}
 
 runs:
@@ -217,7 +217,7 @@ runs:
         key: autoflex-${{ inputs.autoflex_commit }}-flex${{ inputs.flex_commit }}-sdk${{ inputs.sdk_version }}
 
     - name: Cache YTVideoOverlay
-      if: inputs.enable_yq == 'true' || inputs.enable_youpip == 'true'
+      if: inputs.enable_yq == 'true' || inputs.enable_youpip == 'true' || inputs.enable_youmute == 'true' || inputs.enable_youloop == 'true' || inputs.enable_youspeed == 'true' || inputs.enable_yougetcaption == 'true'
       id: cache_ytvo
       uses: actions/cache@v6.1.0
       with:
@@ -256,10 +256,10 @@ runs:
         path: yougetcaption.deb
         key: yougetcaption-${{ inputs.yougetcaption_commit }}-sdk${{ inputs.sdk_version }}
 
-    - name: Cache YouFixPlaybackIssues
+    - name: Cache YTPlaybackFix
       if: inputs.enable_youfixplaybackissues == 'true'
       id: cache_yfpi
       uses: actions/cache@v6.1.0
       with:
-        path: youfixplaybackissues.deb
-        key: yfpi-${{ inputs.youfixplaybackissues_commit }}-sdk${{ inputs.sdk_version }}
+        path: ytplaybackfix.deb
+        key: ytpbf-${{ inputs.youfixplaybackissues_commit }}-patch${{ hashFiles('.scripts/patchYTPlaybackFix.pl') }}-sdk${{ inputs.sdk_version }}

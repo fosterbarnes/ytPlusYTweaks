@@ -77,7 +77,7 @@ on:
         default: true
 
       enable_youfixplaybackissues:
-        description: "YouFixPlaybackIssues"
+        description: "YTPlaybackFix"
         type: boolean
         required: true
         default: true

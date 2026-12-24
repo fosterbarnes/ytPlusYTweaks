@@ -95,7 +95,7 @@ on:
         default: true
 
       enable_youfixplaybackissues:
-        description: "Build YouFixPlaybackIssues"
+        description: "Build YTPlaybackFix"
         type: boolean
         required: true
         default: true
@@ -404,7 +404,7 @@ jobs:
           [ -f "youloop.deb" ] && mv "youloop.deb" "YouLoop.deb"
           [ -f "youspeed.deb" ] && mv "youspeed.deb" "YouSpeed.deb"
           [ -f "yougetcaption.deb" ] && mv "yougetcaption.deb" "YouGetCaption.deb"
-          [ -f "youfixplaybackissues.deb" ] && mv "youfixplaybackissues.deb" "YouFixPlaybackIssues.deb"
+          [ -f "ytplaybackfix.deb" ] && mv "ytplaybackfix.deb" "YTPlaybackFix.deb"
           echo "Renamed DEB files to their full names"
 
       - name: Zip DEBs

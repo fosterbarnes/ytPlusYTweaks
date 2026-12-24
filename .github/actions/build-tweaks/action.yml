@@ -133,7 +133,7 @@ runs:
           "ENABLE_YOULOOP|CACHE_YOULOOP_HIT|YouLoop|youloop.deb|YouLoop|"
           "ENABLE_YOUSPEED|CACHE_YOUSPEED_HIT|YouSpeed|youspeed.deb|YouSpeed|"
           "ENABLE_YOUGETCAPTION|CACHE_YOUGETCAPTION_HIT|YouGetCaption|yougetcaption.deb|YouGetCaption|"
-          "ENABLE_YOUFIXPLAYBACKISSUES|CACHE_YFPI_HIT|YouFixPlaybackIssues|youfixplaybackissues.deb|YouFixPlaybackIssues|"
+          "ENABLE_YOUFIXPLAYBACKISSUES|CACHE_YFPI_HIT|YTPlaybackFix|ytplaybackfix.deb|YTPlaybackFix|ARCHS=arm64 TARGET=iphone:clang:latest:14.0 THEOS_PACKAGE_SCHEME="
         )
         
         for tweak in "${tweaks[@]}"; do
@@ -148,10 +148,9 @@ runs:
               elif [ "$dir_name" = "YTIcons" ] && [ -f Makefile ] && ! grep -q 'incompatible-pointer-types' Makefile; then
                 # -Wincompatible-pointer-types from newer Theos/clang
                 sed -i '' 's/-fobjc-arc/-fobjc-arc -Wno-incompatible-pointer-types/' Makefile
-              elif [ "$dir_name" = "YouFixPlaybackIssues" ] && [ -f Makefile ]; then
-                # Replace hardcoded SDK version in TARGET so it uses whatever SDK is installed
-                SDK_VER=$(basename "$(ls -d "$THEOS/sdks/iPhoneOS"*.sdk | head -1)" | sed 's/iPhoneOS\(.*\)\.sdk/\1/')
-                sed -i '' "s/TARGET := iphone:clang:[0-9.]*:/TARGET := iphone:clang:${SDK_VER}:/" Makefile
+              elif [ "$dir_name" = "YTPlaybackFix" ]; then
+                # Its "Playback Client Spoof" switch does nothing without this
+                perl "${{ inputs.workspace }}/.scripts/patchYTPlaybackFix.pl" YouFixPlaybackIssues.xm
               fi
               make clean package DEBUG=0 FINALPACKAGE=1 $make_extra
               mv packages/*.deb "${{ inputs.workspace }}/$output_file"
@@ -181,7 +180,12 @@ runs:
         fi
         
         # Handle conditional YTVideoOverlay
-        if [ "$ENABLE_YQ" = "true" ] || [ "$ENABLE_YOUPIP" = "true" ]; then
+        if [ "$ENABLE_YQ" = "true" ] || \
+           [ "$ENABLE_YOUPIP" = "true" ] || \
+           [ "$ENABLE_YOUMUTE" = "true" ] || \
+           [ "$ENABLE_YOULOOP" = "true" ] || \
+           [ "$ENABLE_YOUSPEED" = "true" ] || \
+           [ "$ENABLE_YOUGETCAPTION" = "true" ]; then
           if [ "$CACHE_YTVO_HIT" != "true" ]; then
             echo "Building YTVideoOverlay..."
             cd YTVideoOverlay

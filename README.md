@@ -343,9 +343,9 @@ Fill out an [issue form](https://github.com/fosterbarnes/YTPlusYTweaks/issues) w
 </details>
 
 <details>
-  <summary>YouFixPlaybackIssues</summary>
-  <p>Fixes the notorious playback issue by presenting to YouTube servers as an Oculus Quest, bypassing the iOS sideload check. Developed by <a href="https://github.com/AppropriateNet2928">AppropriateNet2928</a> with the help of <a href="https://github.com/Tonwalter888">Tonwalter888</a>
-  <p>Source code and additional information are available <a href="https://github.com/AppropriateNet2928/YTLitePlusRenewed/tree/main/YouFixPlaybackIssues">in AppropriateNet2928's GitHub repository</a>.</p>
+  <summary>YTPlaybackFix</summary>
+  <p>Tries to work around the "something went wrong" playback error in two ways, each with its own switch in the YTPlaybackFix settings. "Refresh" reloads the player when the error appears. "Playback Client Spoof" presents the app to YouTube as a TV client, which may stop age-restricted videos from playing. Restart YouTube after changing the spoof switch. Developed by <a href="https://github.com/Mark02-2012">Mark02-2012</a>, with the spoof based on YouFixPlaybackIssues by <a href="https://github.com/AppropriateNet2928">AppropriateNet2928</a>
+  <p>Source code and additional information are available <a href="https://github.com/Mark02-2012/YTPlaybackFix">in Mark02-2012's GitHub repository</a>.</p>
 </details>
 
 ## Credits
@@ -367,7 +367,9 @@ Thank you to everyone that made this project possible! This project would not ex
 
 [bhackel](https://github.com/bhackel/) - YouLoop
 
-[AppropriateNet2928](https://github.com/AppropriateNet2928/YTLitePlusRenewed/tree/main/YouFixPlaybackIssues) - YouFixPlaybackIssues
+[Mark02-2012](https://github.com/Mark02-2012/YTPlaybackFix) - YTPlaybackFix
+
+[AppropriateNet2928](https://github.com/AppropriateNet2928/YTLitePlusRenewed/tree/main/YouFixPlaybackIssues) - YouFixPlaybackIssues, which YTPlaybackFix's client spoof is based on
 
 ## Join the Telegram channel for more info
 
