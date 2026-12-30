@@ -365,7 +365,7 @@ processTweak() {
     cd "$name"
     [[ "$name" == "YTUHD" ]] && make libvpx dav1d $makeExtra
     # Its "Playback Client Spoof" switch does nothing without this
-    [[ "$name" == "YTPlaybackFix" ]] && perl "$ROOT_DIR/.scripts/patchYTPlaybackFix.pl" YouFixPlaybackIssues.xm
+    [[ "$name" == "YTPlaybackFix" ]] && perl "$ROOT_DIR/scripts/patchYTPlaybackFix.pl" YouFixPlaybackIssues.xm
     make clean package DEBUG=0 FINALPACKAGE=1 $makeExtra
     mv packages/*.deb "$BUILD_DIR/$debName"
     cd ..

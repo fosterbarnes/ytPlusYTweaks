@@ -150,7 +150,7 @@ runs:
                 sed -i '' 's/-fobjc-arc/-fobjc-arc -Wno-incompatible-pointer-types/' Makefile
               elif [ "$dir_name" = "YTPlaybackFix" ]; then
                 # Its "Playback Client Spoof" switch does nothing without this
-                perl "${{ inputs.workspace }}/.scripts/patchYTPlaybackFix.pl" YouFixPlaybackIssues.xm
+                perl "${{ inputs.workspace }}/scripts/patchYTPlaybackFix.pl" YouFixPlaybackIssues.xm
               fi
               make clean package DEBUG=0 FINALPACKAGE=1 $make_extra
               mv packages/*.deb "${{ inputs.workspace }}/$output_file"

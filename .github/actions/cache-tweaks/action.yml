@@ -262,4 +262,4 @@ runs:
       uses: actions/cache@v6.1.0
       with:
         path: ytplaybackfix.deb
-        key: ytpbf-${{ inputs.youfixplaybackissues_commit }}-patch${{ hashFiles('.scripts/patchYTPlaybackFix.pl') }}-sdk${{ inputs.sdk_version }}
+        key: ytpbf-${{ inputs.youfixplaybackissues_commit }}-patch${{ hashFiles('scripts/patchYTPlaybackFix.pl') }}-sdk${{ inputs.sdk_version }}

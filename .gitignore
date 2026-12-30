@@ -9,3 +9,8 @@ deb/.DS_Store
 /buildNotes.md
 /buildNotes.archive*.md
 /buildNotes.txt
+/commit.md
+/release.md
+/scripts/releaseState.json
+/scripts/releaseState.json.tmp
+/scripts/remoteHelper.ps1

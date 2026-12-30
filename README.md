@@ -132,6 +132,7 @@ git sparse-checkout set \
     'ipa/*' \
     'build.sh' \
     'buildDependencies.sh' \
+    'scripts/*' \
     'README.md'
 git checkout main
 ```
