@@ -11,6 +11,4 @@ deb/.DS_Store
 /buildNotes.txt
 /commit.md
 /release.md
-/scripts/releaseState.json
-/scripts/releaseState.json.tmp
-/scripts/remoteHelper.ps1
+/scripts/core/remoteHelper.ps1
